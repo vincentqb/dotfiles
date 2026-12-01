@@ -17,7 +17,6 @@
 /steering/arcc/
 /hooks/aim-*
 /hooks/arcc-*
-!/skills
 # agents/ is AIM-managed drops. An excluded directory can't be re-included, so
 # re-include the directory, then exclude its contents.
 !/agents/
