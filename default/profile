@@ -37,6 +37,6 @@ fi
 [[ -f "${HOME}/.local/share/kiro-cli/shell/profile.post.bash" ]] && builtin source "${HOME}/.local/share/kiro-cli/shell/profile.post.bash"
 
 # Added by AIM CLI
-export PATH="/local/home/quennv/.aim/mcp-servers:$PATH"
+export PATH="$HOME/.aim/mcp-servers:$PATH"
 
 export PATH="$HOME/.elan/bin:$PATH"

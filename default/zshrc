@@ -250,7 +250,7 @@ source ~/.local/share/mise/completions.zsh
 [[ -f "${HOME}/.local/share/kiro-cli/shell/zshrc.post.zsh" ]] && builtin source "${HOME}/.local/share/kiro-cli/shell/zshrc.post.zsh"
 
 # Added by AIM CLI
-export PATH="/local/home/quennv/.aim/mcp-servers:$PATH"
+export PATH="$HOME/.aim/mcp-servers:$PATH"
 
 # bun completions
 [ -s "/local/home/quennv/.bun/_bun" ] && source "/local/home/quennv/.bun/_bun"
