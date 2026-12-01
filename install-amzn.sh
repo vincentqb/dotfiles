@@ -42,15 +42,13 @@ aim skills install AmazonSharePointMCP
 aim mcp install amazon-sharepoint-mcp
 aim install amazon-sharepoint-mcp
 
-aim agents install InventoryTransferServiceAgentAIM
-aim plugins install InventoryTransferServiceAgentAIM
-
-aim agents install StoreGenAICapabilities
-aim skills install StoreGenAICapabilities
-aim plugins install StoreGenAICapabilities-1.0
-
-aim agents install IRRGenAICapabilities
-aim skills install IRRGenAICapabilities
+# aim agents install InventoryTransferServiceAgentAIM
+# aim plugins install InventoryTransferServiceAgentAIM
+# aim agents install StoreGenAICapabilities
+# aim skills install StoreGenAICapabilities
+# aim plugins install StoreGenAICapabilities-1.0
+# aim agents install IRRGenAICapabilities
+# aim skills install IRRGenAICapabilities
 
 aim agents install OptimusPrimeKiro
 aim skills install OptimusPrimeKiro
@@ -81,11 +79,11 @@ aim mcp update
 aim skills update
 
 # CAO
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-brew install tmux uv python@3.13
-uv tool install --upgrade \
-  --python /home/linuxbrew/.linuxbrew/bin/python3.13 \
-  git+https://github.com/awslabs/cli-agent-orchestrator.git@main
-cao install code_supervisor
+# eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+# brew install tmux uv python@3.13
+# uv tool install --upgrade \
+#   --python /home/linuxbrew/.linuxbrew/bin/python3.13 \
+#   git+https://github.com/awslabs/cli-agent-orchestrator.git@main
+# cao install code_supervisor
 
 sudo yum -y install git-daemon
