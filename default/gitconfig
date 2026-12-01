@@ -108,3 +108,13 @@
 	short = true
 [pull]
 	rebase = true
+
+# Machine-specific settings, e.g. a work email, live outside the repo in
+# ~/.gitconfig.local; git skips the include when the file is absent. GitHub
+# repositories always use the personal email, so that include comes last.
+[include]
+    path = ~/.gitconfig.local
+[includeIf "hasconfig:remote.*.url:https://github.com/**"]
+    path = ~/.config/git/github
+[includeIf "hasconfig:remote.*.url:git@github.com:*/**"]
+    path = ~/.config/git/github
