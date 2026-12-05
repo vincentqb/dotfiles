@@ -13,11 +13,13 @@ Run install scripts corresponding the environment
 Install dotfiles
 ```
 dot.py link default
+dot.py link tmux3
  GITHUB=github_token OVERLEAF=overleaf_token dot.py link netrc
  ZULIP=zulip_api_key dot.py link zulip
 ```
 The space prefix tells shell to forget command from history. Templates render
-to `*.rendered` files, which are gitignored and get linked into `~`.
+to `*.rendered` files, which are gitignored and get linked into `~`. Link `tmux1`
+instead of `tmux3` where tmux predates 1.9.
 
 Install the fish plugins listed in the linked `fish_plugins`
 ```
