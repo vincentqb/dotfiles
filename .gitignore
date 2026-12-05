@@ -47,6 +47,11 @@
 # theme and key bindings. Keep authored startup and completion overrides, but
 # ignore generated output, like tmux/plugins and functions/_*.fish above.
 **/config/fish/functions/fisher.fish
+# pure ships these beside its _pure_* helpers. Tracked without the helpers they
+# break every prompt, and fisher refuses to install pure over files it doesn't own.
+**/config/fish/functions/fish_prompt.fish
+**/config/fish/functions/fish_title.fish
+**/config/fish/functions/fish_mode_prompt.fish
 **/config/fish/completions/*
 !default/config/fish/completions/git.fish
 **/config/fish/conf.d/*

@@ -7,9 +7,10 @@ fish_add_path $HOME/.toolbox/bin
 fish_add_path $HOME/.cargo/bin
 fish_add_path /home/linuxbrew/.linuxbrew/bin/
 
-# Install fisher + plugins declared in default/config/fish/fish_plugins
-curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source; and fisher install jorgebucaran/fisher
-fisher update
+# Install fisher + plugins declared in default/config/fish/fish_plugins, which
+# lists fisher itself, so run this after `dot.py link default`. `fisher install
+# jorgebucaran/fisher` would rewrite the linked fish_plugins down to fisher alone.
+curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source; and fisher update
 
 # Kiro's Fish integration currently only adds ~/.local/bin, already on PATH.
 # These legacy Fig hooks launch the CLI twice in every shell and prompt worker.

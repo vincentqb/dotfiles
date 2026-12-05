@@ -9,7 +9,6 @@ Run install scripts corresponding the environment
 # ~/dotfiles/install-macos.sh
 # ~/dotfiles/install-amzn.sh
 # ~/dotfiles/install-ubuntu.sh
-~/dotfiles/install-fish.fish
 ```
 Install dotfiles
 ```
@@ -19,3 +18,8 @@ dot.py link default
 ```
 The space prefix tells shell to forget command from history. Templates render
 to `*.rendered` files, which are gitignored and get linked into `~`.
+
+Install the fish plugins listed in the linked `fish_plugins`
+```
+~/dotfiles/install-fish.fish
+```
