@@ -1,6 +1,7 @@
 [user]
     name = Vincent Quenneville-Belair
-    email = vincentqb@gmail.com
+	email = quennv@amazon.com
+	useConfigOnly = true
 [filter "lfs"]
     required = true
     clean = git-lfs clean -- %f
@@ -108,7 +109,6 @@
 	short = true
 [pull]
 	rebase = true
-
 # Machine-specific settings, e.g. a work email, live outside the repo in
 # ~/.gitconfig.local; git skips the include when the file is absent. GitHub
 # repositories always use the personal email, so that include comes last.
@@ -118,3 +118,6 @@
     path = ~/.config/git/github
 [includeIf "hasconfig:remote.*.url:git@github.com:*/**"]
     path = ~/.config/git/github
+[credential "https://git-codecommit.us-west-2.amazonaws.com"]
+	usehttppath = true
+	helper = !env -u AWS_ACCESS_KEY_ID -u AWS_SECRET_ACCESS_KEY -u AWS_SESSION_TOKEN -u AWS_PROFILE aws --profile l3m-mail codecommit credential-helper $@
