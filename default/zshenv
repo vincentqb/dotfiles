@@ -1,0 +1,20 @@
+# zsh reads this file for every shell, including the non-interactive one that
+# `ssh host CMD` and `zsh -c` start, which reads no .zshrc.
+
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+
+# Added by AIM CLI
+export PATH="$HOME/.aim/mcp-servers:$PATH"
+
+# Homebrew on PATH for non-interactive ssh commands too. `ssh host 'tmux ...'`
+# runs `zsh -c`, which sources only .zshenv -- not .zshrc, where the interactive
+# PATH is set. Without this the remote runs /usr/bin/tmux (older) and `ssa
+# --tmux` can't attach to a session started by the newer brew tmux.
+case "$(uname -s)" in
+    Darwin) export PATH="/opt/homebrew/bin:$PATH" ;;
+    Linux)  export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH" ;;
+esac
+
+# ~/.local/bin for non-interactive ssh commands too, so that `ssh host linger
+# serve` finds linger, as an interactive shell does.
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="${PATH:+$PATH:}$HOME/.local/bin" ;; esac
