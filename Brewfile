@@ -74,6 +74,7 @@ brew "shellcheck"
 
 # Cloud
 brew "awscli"
+brew "socat"
 
 # Cargo
 cargo "cargo-update"
