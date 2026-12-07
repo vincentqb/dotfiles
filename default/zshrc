@@ -2,7 +2,8 @@
 # Added by Kiro CLI
 case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="${PATH:+$PATH:}$HOME/.local/bin" ;; esac
 
-source /etc/profile
+# Under sh rules, so an unmatched glob in /etc/profile.d (debuginfod) isn't an error
+emulate sh -c 'source /etc/profile'
 
 # Keep long command history
 HISTSIZE=1000000
@@ -235,15 +236,18 @@ alias bbb='brc --allPackages brazil-build'
 alias bbra='bbr apollo-pkg'
 
 
-. "$HOME/.local/bin/env"
+# Written by uv's standalone installer; absent where uv comes from brew
+[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
 
 export PATH=$HOME/.toolbox/bin:$PATH
 # eval "$(/bin/brew shellenv)"
 autoload -Uz compinit && compinit
 
-# Set up mise for runtime management
-eval "$(/home/quennv/.local/bin/mise activate zsh)"
-source ~/.local/share/mise/completions.zsh
+# Set up mise for runtime management, from ~/.local/bin or brew
+if command -v mise > /dev/null; then
+    eval "$(mise activate zsh)"
+    [ -f ~/.local/share/mise/completions.zsh ] && source ~/.local/share/mise/completions.zsh
+fi
 
 
 
