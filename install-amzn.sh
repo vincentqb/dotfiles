@@ -87,3 +87,6 @@ aim skills update
 # cao install code_supervisor
 
 sudo yum -y install git-daemon
+
+sudo dnf install -y krb5-workstation
+sudo sed -i '/\[libdefaults\]/a\    default_realm = ANT.AMAZON.COM' /etc/krb5.conf
