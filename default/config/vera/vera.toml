@@ -31,3 +31,6 @@ host = "model"
 cents = 150
 window = { tokens = 200000, overhead = 1000 }
 checks = ["no-secret"]
+
+[budget]
+cents-per-day = 1000
