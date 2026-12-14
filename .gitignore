@@ -58,3 +58,5 @@
 !default/config/fish/conf.d/00-dotfiles.fish
 
 **/config/vera/secrets/
+# A timestamped backup of vera's config carries its secrets too.
+**/config/vera.bak-*/

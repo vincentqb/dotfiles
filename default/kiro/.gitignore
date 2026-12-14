@@ -8,6 +8,7 @@
 /settings/aim-creds-agent-permissions-state.json
 /settings/feed_state.json
 /settings/survey_state.json
+/settings/approve_for_me_offer_state.json
 !/steering/
 !/hooks/
 # Written by managers, not us: AIM installs steering/amazon-builder/ from its
