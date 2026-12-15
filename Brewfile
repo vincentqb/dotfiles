@@ -11,6 +11,7 @@ cask "ghostty"
 cask "warp"
 cask "font-dejavu"      # DejaVu Sans Mono, the font Menlo was made from, with wider coverage
 cask "font-juliamono"   # fallback for math and symbols DejaVu lacks
+brew "poppler"
 
 # CLI core
 brew "bat"
