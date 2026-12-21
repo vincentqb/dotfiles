@@ -69,6 +69,12 @@ aim skills install Unveil
 codex mcp add zulipchat -- uvx zulipchat-mcp --zulip-config-file ~/.zuliprc
 claude mcp add --scope user zulipchat -- uvx zulipchat-mcp --zulip-config-file ~/.zuliprc
 
+# Lean Beam (lean-beam-mcp ships in the Lean toolchain). One server serves only its own
+# toolchain's projects, so elan resolves it from the directory the client starts in, as
+# its lean and lake proxies do. Kiro reads it from default/kiro/settings/mcp.json.
+codex mcp add lean-beam -- sh -c 'exec "$(elan which lean-beam-mcp)"'
+claude mcp add --scope user lean-beam -- sh -c 'exec "$(elan which lean-beam-mcp)"'
+
 # toolbox registry add s3://buildertoolbox-registry-grasp-tools-us-west-2/tools.json
 # toolbox install grasp-mcp
 # grasp-mcp config initialize

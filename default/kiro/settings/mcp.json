@@ -49,6 +49,10 @@
       "command" : "uvx",
       "args" : [ "zulipchat-mcp", "--zulip-config-file", "~/.zuliprc" ]
     },
+    "lean-beam" : {
+      "command" : "sh",
+      "args" : [ "-c", "exec \"$(elan which lean-beam-mcp)\"" ]
+    },
     "bunsho-mcp" : {
       "command" : "bunsho-mcp",
       "args" : [ ]
