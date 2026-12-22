@@ -28,17 +28,18 @@ function claude-byoa --description 'Claude Code over the BYOA Bedrock rail (bill
     # grok-4.7, glm-5.3 on the raw Converse probe). Its turns bill the team
     # science account.
     #
-    # When is this rail still worth its bill? Toolbox Claude Code's default
-    # account serves opus-5-5, sonnet-5-5 and haiku-5-5 itself (each verified
-    # 2026-10-26 to be the model that actually answered, via --output-format
-    # json modelUsage). It does NOT serve fable-5-1: with enforceAvailableModels
-    # on, `--model claude-fable-5-1[1m]` silently answers as opus-5-5[1m]. Nor,
-    # since their 2026-12-21 launch, opus-5-6 and sonnet-5-6: they too answer as
-    # opus-5-5, and past the allowlist its role gets an IAM 403. So this rail
-    # buys Fable 5.1, Opus 5.6 and Sonnet 5.6 -- and nothing else on the Claude
-    # side. The 5.6 rows (1M context, Bedrock IDs
-    # global.anthropic.claude-{opus,sonnet}-5-6) are not yet verified live on
-    # either account.
+    # When is this rail still worth its bill? Since 2026-12-22, hardly ever.
+    # Toolbox Claude Code's default account serves opus-5-6, sonnet-5-6 and
+    # fable-5-1 itself, each with a 1M context window, as it serves opus-5-5,
+    # sonnet-5-5 and haiku-5-5. Each was verified to be the model that
+    # actually answered, via --output-format json modelUsage: the 5.6 pair and
+    # fable-5-1 on 2026-12-22, the rest on 2026-10-26. Before that, fable-5-1
+    # and, from their 2026-12-21 launch, opus-5-6 and sonnet-5-6 silently
+    # answered as opus-5-5 under enforceAvailableModels, and past the
+    # allowlist its role got an IAM 403. Plain `claude` now defaults to
+    # opus-5-6 (settings.json `model`). Keep this rail for a model the default
+    # account lacks, or for that account's outages. The 5.6 rows here are not
+    # yet verified live on either account above.
     #
     # History: until 2026-09-24 this rail rode the shared cecelia-prod account,
     # whose curated, us-west-2-only allowlist blocked the whole 2026-09 wave

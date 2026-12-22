@@ -233,7 +233,7 @@
       "/Users/quennv/"
     ]
   },
-  "model": "global.anthropic.claude-opus-5-5[1m]",
+  "model": "global.anthropic.claude-opus-5-6[1m]",
   "enforceAvailableModels": true,
   "fallbackModel": [
     "global.anthropic.claude-opus-4-8[1m]",
