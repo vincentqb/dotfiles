@@ -9,10 +9,10 @@ function claude-byoa --description 'Claude Code over the BYOA Bedrock rail (bill
     # Its ada profile and aws_review data retention (Opus 5.6 needs it) come
     # from the enable-models script there. Until it has run, a bare
     # `claude-byoa` fails, so meanwhile pass
-    # `--aws-profile ipc-pcb-science 'claude-opus-5-5[1m]'`. No env var is
-    # needed: the toolbox wrapper honors --aws-profile ahead of any
-    # builder-account setting. ⚠ Every turn bills the account — this is not
-    # the flat-rate builder subscription.
+    # `--aws-profile ipc-pcb-science 'claude-opus-5-5[1m]'`. Choosing the
+    # account needs no env var: the toolbox wrapper honors --aws-profile ahead
+    # of any builder-account setting. ⚠ Every turn bills the account — this is
+    # not the flat-rate builder subscription.
     #
     # MODEL (default since 2026-12-22): claude-fable-5-2[1m], the one current
     # Claude model the default account lacks. A first positional argument
@@ -52,6 +52,29 @@ function claude-byoa --description 'Claude Code over the BYOA Bedrock rail (bill
     # (and still explicitly denies fable-5-1). `byoa-probe` now health-checks
     # the IPC rail instead.
     #
+    # CREDENTIALS ride this session's own --settings, not ~/.claude/settings.json.
+    # With --aws-profile alone, the wrapper puts its credential command
+    # (awsCredentialExport) in that file, which every session shares, and only
+    # while the file still holds the command the wrapper last wrote there. Both
+    # halves went wrong on 2026-12-22:
+    #   - On another machine the file held a command the wrapper had not
+    #     written (the dotfiles copy carries the default account's), so
+    #     --aws-profile was ignored without a word. The session ran on the
+    #     default account, whose role answered Fable 5.2 with an IAM 403.
+    #     Reproduced here in a scratch config directory, error for error.
+    #   - Where the wrapper does write it, this function pointed the shared file
+    #     at this account, and the next plain `claude` pointed it back.
+    # So the command goes into --settings, which outrank the file (the session
+    # then answered from that same scratch directory), and
+    # CC_NO_RECOMMENDATIONS=1 stops the wrapper writing its recommended
+    # settings, that command among them, to the file: it stays as plain
+    # `claude` left it. `true && ` keeps the command unequal to the file's: by
+    # the wrapper's source, Claude Code drops a --settings credential command
+    # equal to one in a settings file it does not trust yet, which
+    # ~/.claude/settings.json is in a session started from $HOME.
+    # ../tests/test_claude_byoa.fish checks what this builds, offline;
+    # ../tests/test_claude_byoa_live.fish runs it against the real wrapper.
+    #
     #   claude-byoa                          # claude-fable-5-2[1m] on quennv-ai
     #   claude-byoa 'claude-sonnet-5-6[1m]'  # any row from settings-byoa.json
     #   claude-byoa --aws-profile ipc-pcb-science 'claude-fable-5-1[1m]'  # verified live on IPC
@@ -59,14 +82,27 @@ function claude-byoa --description 'Claude Code over the BYOA Bedrock rail (bill
     or return
     set --local profile quennv-ai
     set --query _flag_aws_profile; and set profile $_flag_aws_profile
+    # The name lands in a shell command below: refuse anything a shell could read as more.
+    if not string match --quiet --regex '^[A-Za-z0-9._-]+$' -- $profile
+        echo "claude-byoa: not an AWS profile name: $profile" >&2
+        return 2
+    end
     set --local model 'claude-fable-5-2[1m]'
     if set --query argv[1]; and not string match --quiet -- '-*' "$argv[1]"
         set model $argv[1]
         set --erase argv[1]
     end
-    "$HOME/.toolbox/bin/claude" \
+    set --local wrapper "$HOME/.toolbox/bin/claude"
+    set --local export "true && \"$wrapper\" default-credential-export --profile $profile"
+    set --local settings (jq --compact-output --arg export "$export" \
+        '. + {awsCredentialExport: $export}' "$HOME/.claude/settings-byoa.json")
+    or begin
+        echo "claude-byoa: jq could not build the session settings from $HOME/.claude/settings-byoa.json" >&2
+        return 1
+    end
+    CC_NO_RECOMMENDATIONS=1 "$wrapper" \
         --aws-profile "$profile" \
-        --settings "$HOME/.claude/settings-byoa.json" \
+        --settings "$settings" \
         --model "$model" \
         $argv
 end

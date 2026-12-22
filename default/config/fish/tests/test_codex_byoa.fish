@@ -35,7 +35,7 @@ end
 function argv_is --description 'argv_is NAME WANT...: the stub got exactly WANT'
     set -l want (string escape -- $argv[2..] | string join ' ')
     set -l got (string escape -- (cat $HOME/argv 2>/dev/null) | string join ' ')
-    report $argv[1] (test "$got" = "$want"; and echo 1) "want: $want" "got:  $got"
+    report $argv[1] (test "$got" = "$want"; and echo 1; or echo 0) "want: $want" "got:  $got"
 end
 
 function head_for --argument-names profile model
@@ -65,17 +65,17 @@ argv_is '--aws-profile after other arguments' (head_for other $default_model) ex
 
 byoa --aws-profile
 report '--aws-profile without a value fails before codex runs' \
-    (test $byoa_status -ne 0; and not test -e $HOME/argv; and echo 1) "status $byoa_status"
+    (test $byoa_status -ne 0; and not test -e $HOME/argv; and echo 1; or echo 0) "status $byoa_status"
 
 byoa --aws-profile 'a",b'
 report 'a name that could end the TOML array is refused' \
-    (test $byoa_status -eq 2; and not test -e $HOME/argv; and echo 1) "status $byoa_status"
+    (test $byoa_status -eq 2; and not test -e $HOME/argv; and echo 1; or echo 0) "status $byoa_status"
 
 # A bare `codex --profile byoa` reads its defaults from byoa.config.toml.
 set -l toml_model (string match --regex --groups-only '^model = "([^"]+)"$' <$toml)
 set -l toml_profile (string match --regex --groups-only '^args = \["amzn", "credential-process", "--aws-profile", "([^"]+)"\]$' <$toml)
 report 'byoa.config.toml repeats the default model and account' \
-    (test "$toml_model" = "$default_model" -a "$toml_profile" = "$default_profile"; and echo 1) \
+    (test "$toml_model" = "$default_model" -a "$toml_profile" = "$default_profile"; and echo 1; or echo 0) \
     "function: $default_model on $default_profile" "toml:     $toml_model on $toml_profile"
 
 echo "$failures failed"
