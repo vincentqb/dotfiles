@@ -57,3 +57,12 @@ repos:
       language: system
       pass_filenames: false
       files: ^default/(config/fish/(functions/claude-byoa|tests/test_claude_byoa)\.fish|claude/settings-byoa\.json)$
+
+    # The same for codex-byoa, whose account and model ride -c overrides:
+    # a lost one silently runs the profile file's default instead.
+    - id: codex-byoa-tests
+      name: codex-byoa properties
+      entry: fish --no-config default/config/fish/tests/test_codex_byoa.fish
+      language: system
+      pass_filenames: false
+      files: ^default/(config/fish/(functions/codex-byoa|tests/test_codex_byoa)\.fish|codex/byoa\.config\.toml)$

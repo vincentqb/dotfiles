@@ -14,9 +14,14 @@ function claude-byoa --description 'Claude Code over the BYOA Bedrock rail (bill
     # builder-account setting. ⚠ Every turn bills the account — this is not
     # the flat-rate builder subscription.
     #
-    # MODEL (default since 2026-12-22): claude-opus-5-6[1m]. A first
-    # positional argument picks another row of settings-byoa.json.
-    # ../tests/test_claude_byoa.fish keeps the default a row there.
+    # MODEL (default since 2026-12-22): claude-fable-5-2[1m], the one current
+    # Claude model the default account lacks. A first positional argument
+    # picks another row of settings-byoa.json.
+    # ../tests/test_claude_byoa.fish keeps the default a row there. Fable 5.2
+    # and Opus 5.6 need the account's data retention at aws_review (enfable),
+    # or Bedrock says "data retention mode 'default' is not available for this
+    # model". quennv-ai has it since 2026-12-22, in us-east-1 (the region
+    # settings-byoa.json pins), and Fable 5.2 then answered through this.
     #
     # `--aws-profile NAME` picks another account. The default before 2026-12-21,
     # `ipc-pcb-science`: Conduit account IPC-PCB-Science (471112940283), role
@@ -37,23 +42,24 @@ function claude-byoa --description 'Claude Code over the BYOA Bedrock rail (bill
     # and, from their 2026-12-21 launch, opus-5-6 and sonnet-5-6 silently
     # answered as opus-5-5 under enforceAvailableModels, and past the
     # allowlist its role got an IAM 403. Plain `claude` now defaults to
-    # opus-5-6 (settings.json `model`). Keep this rail for a model the default
-    # account lacks, or for that account's outages. The 5.6 rows here are not
-    # yet verified live on either account above.
+    # opus-5-6 (settings.json `model`). Fable 5.2 is still missing there: asked
+    # for it, plain `claude` silently answered as sonnet-5 or opus-5-6,
+    # depending on the name (2026-12-22). Keep this rail for such a model, or
+    # for that account's outages.
     #
     # History: until 2026-09-24 this rail rode the shared cecelia-prod account,
     # whose curated, us-west-2-only allowlist blocked the whole 2026-09 wave
     # (and still explicitly denies fable-5-1). `byoa-probe` now health-checks
     # the IPC rail instead.
     #
-    #   claude-byoa                          # claude-opus-5-6[1m] on quennv-ai
+    #   claude-byoa                          # claude-fable-5-2[1m] on quennv-ai
     #   claude-byoa 'claude-sonnet-5-6[1m]'  # any row from settings-byoa.json
     #   claude-byoa --aws-profile ipc-pcb-science 'claude-fable-5-1[1m]'  # verified live on IPC
     argparse --ignore-unknown 'aws-profile=' -- $argv
     or return
     set --local profile quennv-ai
     set --query _flag_aws_profile; and set profile $_flag_aws_profile
-    set --local model 'claude-opus-5-6[1m]'
+    set --local model 'claude-fable-5-2[1m]'
     if set --query argv[1]; and not string match --quiet -- '-*' "$argv[1]"
         set model $argv[1]
         set --erase argv[1]

@@ -41,8 +41,8 @@ end
 set -l s $HOME/.claude/settings-byoa.json
 
 byoa
-argv_is 'bare: quennv-ai, Opus 5.6' \
-    --aws-profile quennv-ai --settings $s --model 'claude-opus-5-6[1m]'
+argv_is 'bare: quennv-ai, Fable 5.2' \
+    --aws-profile quennv-ai --settings $s --model 'claude-fable-5-2[1m]'
 set -l got (cat $HOME/argv)
 set -l default $got[(math (contains -i -- --model $got) + 1)]
 
