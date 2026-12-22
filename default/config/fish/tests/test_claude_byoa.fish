@@ -9,6 +9,9 @@ set -l here (path resolve (status dirname))
 set -l settings_file $here/../../../claude/settings-byoa.json
 set -g function_file $here/../functions/claude-byoa.fish
 source $function_file
+# A claude-byoa session hands the variable to its children: left set, the stub
+# would see it whether or not the function passed it.
+set --erase CC_NO_RECOMMENDATIONS
 
 set -l scratch (mktemp -d); or exit 1
 function _cleanup --on-event fish_exit --inherit-variable scratch

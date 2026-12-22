@@ -12,7 +12,10 @@ set -g function_file $here/../functions/claude-byoa.fish
 set -g wrapper $HOME/.toolbox/bin/claude
 set -g prompt -p 'Reply with the single word OK.' --output-format json
 set -g failures 0
-set --erase CLAUDECODE # so that it also runs from inside a Claude Code session
+# So that it also runs from inside a Claude Code session. A claude-byoa session
+# hands CC_NO_RECOMMENDATIONS to its children: left set, the wrapper would write
+# nothing below whether or not the function asked for that.
+set --erase CLAUDECODE CC_NO_RECOMMENDATIONS
 
 set -l scratch (mktemp -d); or exit 1
 function _cleanup --on-event fish_exit --inherit-variable scratch
@@ -81,6 +84,43 @@ report 'in an empty config directory claude-byoa is answered by the model asked 
     (reply_is '(.is_error | not) and (.modelUsage | has("claude-sonnet-5-6"))'; and echo 1; or echo 0) (summary)
 report 'and the wrapper writes no credential command for other sessions to pick up' \
     (test -z (command_in $empty); and echo 1; or echo 0) "now: "(command_in $empty)
+
+# 3. A config directory the wrapper manages: a plain launch has put the default
+#    account's command there, and the wrapper rewrites what it wrote itself.
+#    These launches send no prompt and bill nothing: the wrapper settles the
+#    file before Claude Code starts, which then stops for want of a prompt.
+function launch_in --description 'launch_in DIR ARGS...: the wrapper with ARGS and no prompt, in config directory DIR'
+    CLAUDE_CONFIG_DIR=$argv[1] timeout 120 $wrapper $argv[2..] -p </dev/null >/dev/null 2>&1
+end
+
+function command_is --description 'command_is NAME DIR WANT: the credential command in DIR/settings.json is WANT'
+    report $argv[1] (test "$(command_in $argv[2])" = "$argv[3]"; and echo 1; or echo 0) \
+        "want: $argv[3]" "now:  $(command_in $argv[2])"
+end
+
+set -l profile_command "\"$wrapper\" default-credential-export --profile quennv-ai"
+set -l managed $scratch/managed
+mkdir $managed
+launch_in $managed
+command_is 'a plain launch puts the command of the default account in an empty config directory' \
+    $managed $default_command
+
+# The control for the last case, and what the bare recipe does to every other
+# session that reads the file.
+launch_in $managed --aws-profile quennv-ai
+command_is 'control: there, --aws-profile alone rewrites the command to name the profile' \
+    $managed $profile_command
+
+# The repair is one plain launch, from outside a claude-byoa session: inside
+# one the variable is inherited and the wrapper leaves the file as it is.
+CC_NO_RECOMMENDATIONS=1 launch_in $managed
+command_is 'a plain launch with CC_NO_RECOMMENDATIONS=1 leaves it there' $managed $profile_command
+launch_in $managed
+command_is 'a plain launch without it points the command back' $managed $default_command
+
+CLAUDE_CONFIG_DIR=$managed timeout 120 fish --no-config \
+    -c 'source $argv[1]; claude-byoa -p' $function_file </dev/null >/dev/null 2>&1
+command_is 'and claude-byoa leaves it so, where --aws-profile alone did not' $managed $default_command
 
 echo "$failures failed"
 test $failures -eq 0

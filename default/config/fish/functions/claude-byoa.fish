@@ -68,10 +68,12 @@ function claude-byoa --description 'Claude Code over the BYOA Bedrock rail (bill
     # then answered from that same scratch directory), and
     # CC_NO_RECOMMENDATIONS=1 stops the wrapper writing its recommended
     # settings, that command among them, to the file: it stays as plain
-    # `claude` left it. `true && ` keeps the command unequal to the file's: by
-    # the wrapper's source, Claude Code drops a --settings credential command
-    # equal to one in a settings file it does not trust yet, which
-    # ~/.claude/settings.json is in a session started from $HOME.
+    # `claude` left it. The session's children inherit the variable, so a plain
+    # `claude` started from inside one leaves the file alone too. `true && `
+    # keeps the command unequal to the file's: by the wrapper's source, Claude
+    # Code drops a --settings credential command equal to one in a settings
+    # file it does not trust yet, which ~/.claude/settings.json is in a session
+    # started from $HOME.
     # ../tests/test_claude_byoa.fish checks what this builds, offline;
     # ../tests/test_claude_byoa_live.fish runs it against the real wrapper.
     #
