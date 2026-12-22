@@ -46,3 +46,14 @@ repos:
       language: system
       pass_filenames: false
       files: ^ssa/
+
+    # claude-byoa reaches the models the managed account lacks, and its slips
+    # show only at launch. A default missing from settings-byoa.json is
+    # silently swapped for another model; a lost --aws-profile bills the wrong
+    # account. Offline: a stub claude records the argv it gets.
+    - id: claude-byoa-tests
+      name: claude-byoa properties
+      entry: fish --no-config default/config/fish/tests/test_claude_byoa.fish
+      language: system
+      pass_filenames: false
+      files: ^default/(config/fish/(functions/claude-byoa|tests/test_claude_byoa)\.fish|claude/settings-byoa\.json)$

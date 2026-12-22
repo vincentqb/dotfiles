@@ -6,11 +6,17 @@ function claude-byoa --description 'Claude Code over the BYOA Bedrock rail (bill
     #
     # ACCOUNT (default since 2026-12-21): aws profile `quennv-ai`, my personal
     # Isengard account (setup and state in my internal notes, 2026/awsaccount).
-    # Its Admin role, ada profile and aws_review data retention (Opus 5.6 needs
-    # it) are steps 4 and 5 of the setup script there; until they are done a
-    # bare `claude-byoa` fails, so pass `--aws-profile ipc-pcb-science`
-    # meanwhile. ⚠ Every turn bills the account — this is not the flat-rate
-    # builder subscription.
+    # Its ada profile and aws_review data retention (Opus 5.6 needs it) come
+    # from the enable-models script there. Until it has run, a bare
+    # `claude-byoa` fails, so meanwhile pass
+    # `--aws-profile ipc-pcb-science 'claude-opus-5-5[1m]'`. No env var is
+    # needed: the toolbox wrapper honors --aws-profile ahead of any
+    # builder-account setting. ⚠ Every turn bills the account — this is not
+    # the flat-rate builder subscription.
+    #
+    # MODEL (default since 2026-12-22): claude-opus-5-6[1m]. A first
+    # positional argument picks another row of settings-byoa.json.
+    # ../tests/test_claude_byoa.fish keeps the default a row there.
     #
     # `--aws-profile NAME` picks another account. The default before 2026-12-21,
     # `ipc-pcb-science`: Conduit account IPC-PCB-Science (471112940283), role
@@ -39,14 +45,14 @@ function claude-byoa --description 'Claude Code over the BYOA Bedrock rail (bill
     # (and still explicitly denies fable-5-1). `byoa-probe` now health-checks
     # the IPC rail instead.
     #
-    #   claude-byoa                          # claude-opus-5-5[1m] on quennv-ai
-    #   claude-byoa 'claude-opus-5-6[1m]'    # any row from settings-byoa.json
+    #   claude-byoa                          # claude-opus-5-6[1m] on quennv-ai
+    #   claude-byoa 'claude-sonnet-5-6[1m]'  # any row from settings-byoa.json
     #   claude-byoa --aws-profile ipc-pcb-science 'claude-fable-5-1[1m]'  # verified live on IPC
     argparse --ignore-unknown 'aws-profile=' -- $argv
     or return
     set --local profile quennv-ai
     set --query _flag_aws_profile; and set profile $_flag_aws_profile
-    set --local model 'claude-opus-5-5[1m]'
+    set --local model 'claude-opus-5-6[1m]'
     if set --query argv[1]; and not string match --quiet -- '-*' "$argv[1]"
         set model $argv[1]
         set --erase argv[1]
