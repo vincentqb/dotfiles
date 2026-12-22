@@ -7,7 +7,8 @@ function claude-byoa --description 'Claude Code over the BYOA Bedrock rail (bill
     # ACCOUNT (default since 2026-12-21): aws profile `quennv-ai`, my personal
     # Isengard account (setup and state in my internal notes, 2026/awsaccount).
     # Its ada profile and aws_review data retention (Opus 5.6 needs it) come
-    # from the enable-models script there. Until it has run, a bare
+    # from the enable-models script there; a further machine needs only the
+    # profile, which `byoa-setup` adds and checks. Until then a bare
     # `claude-byoa` fails, so meanwhile pass
     # `--aws-profile ipc-pcb-science 'claude-opus-5-5[1m]'`. Choosing the
     # account needs no env var: the toolbox wrapper honors --aws-profile ahead

@@ -9,6 +9,7 @@
 #   fish default/config/fish/tests/test_claude_byoa_live.fish
 set -l here (path resolve (status dirname))
 set -g function_file $here/../functions/claude-byoa.fish
+set -g setup_file $here/../functions/byoa-setup.fish
 set -g wrapper $HOME/.toolbox/bin/claude
 set -g prompt -p 'Reply with the single word OK.' --output-format json
 set -g failures 0
@@ -121,6 +122,19 @@ command_is 'a plain launch without it points the command back' $managed $default
 CLAUDE_CONFIG_DIR=$managed timeout 120 fish --no-config \
     -c 'source $argv[1]; claude-byoa -p' $function_file </dev/null >/dev/null 2>&1
 command_is 'and claude-byoa leaves it so, where --aws-profile alone did not' $managed $default_command
+
+# byoa-setup --repair is that plain launch, and its own test has only a stub
+# for the wrapper. Here it starts with the variable set, as it would inside a
+# claude-byoa session, and has to shed it. It also asks this machine's profile
+# for credentials, as every launch above did.
+launch_in $managed --aws-profile quennv-ai
+set -l before (command_in $managed)
+set -l setup_says (CLAUDE_CONFIG_DIR=$managed CC_NO_RECOMMENDATIONS=1 timeout 120 fish --no-config \
+    -c 'source $argv[1]; byoa-setup --repair' $setup_file 2>&1)
+set -l setup_status $status
+report 'byoa-setup --repair resets a command that names the profile' \
+    (test "$before" = "$profile_command" -a $setup_status -eq 0 -a "$(command_in $managed)" = "$default_command"
+        and echo 1; or echo 0) "before: $before" "status $setup_status" $setup_says "now:    $(command_in $managed)"
 
 echo "$failures failed"
 test $failures -eq 0
