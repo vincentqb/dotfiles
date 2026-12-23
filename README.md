@@ -25,3 +25,9 @@ Install the fish plugins listed in the linked `fish_plugins`
 ```
 ~/dotfiles/install-fish.fish
 ```
+
+Ready the machine for `claude-byoa` and `codex-byoa`, from any shell, `ACCOUNT` being the AWS
+account behind their profile
+```
+~/dotfiles/install-byoa.fish ACCOUNT
+```

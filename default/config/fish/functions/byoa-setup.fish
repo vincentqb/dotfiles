@@ -8,12 +8,16 @@ function byoa-setup --description 'Ready this machine for claude-byoa and codex-
     # ACCOUNT is the 12-digit AWS account of the profile, quennv-ai unless
     # --aws-profile NAME says otherwise (--role ROLE, default Admin). It is an
     # argument so that it stays out of this repo: my internal notes have it
-    # (2026/awsaccount). Where this file has only just arrived, source it
-    # first: once fish has found a name to be no command, it goes on saying so
-    # for a while after the file is there (fish 4.9.3: still at 2 seconds, no
-    # longer at 17), and typing the name may be lookup enough.
+    # (2026/awsaccount). From another shell, or right after the pull that
+    # brought this file, run the launcher, which sources it and takes the same
+    # arguments:
     #
-    #   git -C ~/dotfiles pull; and source ~/dotfiles/default/config/fish/functions/byoa-setup.fish; and byoa-setup ACCOUNT
+    #   git -C ~/dotfiles pull && ~/dotfiles/install-byoa.fish ACCOUNT
+    #
+    # This file is no script: it only defines the function. And fish may not
+    # find it at once: having found a name to be no command, it goes on saying
+    # so for a while after the file is there (fish 4.9.3: still at 2 seconds,
+    # no longer at 17), and typing the name may be lookup enough.
     #
     # It stops at the first thing that needs a human and says what:
     #   1. jq, aws, ada and toolbox Claude Code are installed.
@@ -36,7 +40,8 @@ function byoa-setup --description 'Ready this machine for claude-byoa and codex-
     #      rewrites the file before Claude Code stops for want of one. The
     #      launch must not inherit CC_NO_RECOMMENDATIONS, which a claude-byoa
     #      session hands its children.
-    # ../tests/test_byoa_setup.fish runs this against stub aws, ada and claude;
+    # ../tests/test_byoa_setup.fish runs this, and the launcher, against stub
+    # aws, ada and claude;
     # ../tests/test_claude_byoa_live.fish runs the repair against the real
     # wrapper.
     argparse 'aws-profile=' 'role=' repair -- $argv

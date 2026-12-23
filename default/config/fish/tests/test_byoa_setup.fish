@@ -7,6 +7,7 @@
 set -l here (path resolve (status dirname))
 set -g repo_function $here/../functions/claude-byoa.fish
 set -g repo_settings $here/../../../claude/settings-byoa.json
+set -g launcher $here/../../../../install-byoa.fish
 source $here/../functions/byoa-setup.fish
 
 set -l scratch (mktemp -d); or exit 1
@@ -20,6 +21,11 @@ mkdir -p $stubs $tools
 for tool in jq env cat rm mv mkdir cp touch
     ln -s (command --search $tool) $tools/$tool; or exit 1
 end
+# fish for the launcher, by its real path, where it finds its own files. With
+# the scratch HOME and no XDG_CONFIG_HOME it reads no config of mine.
+printf '%s\n' '#!/bin/sh' 'exec '(string escape -- (command --search fish))' "$@"' >$tools/fish
+chmod +x $tools/fish
+set --erase XDG_CONFIG_HOME XDG_DATA_HOME
 set -gx HOME "$scratch/ho me"
 set -g state $HOME/state
 set -g wrapper $HOME/.toolbox/bin/claude
@@ -77,6 +83,7 @@ printf '%s\n' '#!/bin/sh' \
     'exit 1' >$wrapper
 chmod +x $stubs/aws $stubs/ada $wrapper
 cp $stubs/ada $scratch/ada.kept
+cp $wrapper $scratch/claude.kept
 set -gx PATH $stubs $tools
 set -g failures 0
 
@@ -283,6 +290,22 @@ machine
 rm $wrapper
 run $account
 check 'so is a missing toolbox Claude Code' 'test $run_status -eq 1; and said "not installed: toolbox Claude Code"'
+cp $scratch/claude.kept $wrapper
+
+# The launcher is what another shell can run: the function's file is no script.
+function launch --description 'launch ARGS...: the launcher with ARGS, from sh; output and status as for run'
+    set -g out (/bin/sh -c '"$0" "$@"' $launcher $argv 2>&1)
+    set -g run_status $status
+end
+
+without_profile
+launch $account
+check 'the launcher, run from another shell, hands its arguments to byoa-setup' \
+    "test \$run_status -eq 0; and asked '$add'; and said ready"
+
+without_profile
+launch
+check 'and returns its status' 'test $run_status -eq 1; and said "byoa-setup ACCOUNT"'
 
 echo "$failures failed"
 test $failures -eq 0

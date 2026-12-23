@@ -71,9 +71,10 @@ repos:
     # an ada profile and can relaunch Claude Code, on machines nobody watches.
     # Offline: stub aws, ada and claude keep the machine's state in files. It
     # also reads claude-byoa.fish for the credential fix, hence that file here.
+    # install-byoa.fish is its launcher for other shells.
     - id: byoa-setup-tests
       name: byoa-setup properties
       entry: fish --no-config default/config/fish/tests/test_byoa_setup.fish
       language: system
       pass_filenames: false
-      files: ^default/config/fish/(functions/(byoa-setup|claude-byoa)|tests/test_byoa_setup)\.fish$
+      files: ^(install-byoa|default/config/fish/(functions/(byoa-setup|claude-byoa)|tests/test_byoa_setup))\.fish$
